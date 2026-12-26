@@ -32,10 +32,18 @@ export const categoriesApi = {
   listAdmin: async () => (await api.get('/categories/admin/all')).data.data,
   create: async (payload) => (await api.post('/categories', payload)).data.data,
   update: async (id, payload) => (await api.put(`/categories/${id}`, payload)).data.data,
-  remove: async (id, reassignToId) =>
-    api.delete(`/categories/${id}`, {
-      params: reassignToId ? { reassign_to_id: reassignToId } : undefined,
-    }),
+  remove: async (id, options) => {
+    const params = {};
+    if (typeof options === 'string' && options) {
+      params.reassign_to_id = options;
+    } else if (options && typeof options === 'object') {
+      if (options.reassignToId) params.reassign_to_id = options.reassignToId;
+      if (options.unassign) params.unassign = true;
+    }
+    return api.delete(`/categories/${id}`, {
+      params: Object.keys(params).length > 0 ? params : undefined,
+    });
+  },
 };
 
 export const coursesApi = {

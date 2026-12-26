@@ -21,6 +21,8 @@ export function AdminCategoriesPage() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({ name: '', description: '' });
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleteMode, setDeleteMode] = useState('unassign');
+  const [reassignToId, setReassignToId] = useState('');
 
   const { data: categories = [], isLoading, isError, error, refetch } = useQuery({
     queryKey: ['categories', 'admin'],
@@ -46,14 +48,50 @@ export function AdminCategoriesPage() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id) => categoriesApi.remove(id),
+    mutationFn: ({ id, options }) => categoriesApi.remove(id, options),
     onSuccess: () => {
       toast('Category deleted.');
       notifyContentUpdated(qc, [['categories'], ['courses'], ['course'], ['dashboard']]);
       setDeleteTarget(null);
     },
-    onError: (err) => toast(getErrorMessage(err), 'error'),
+    onError: async (err) => {
+      if (err?.response?.data?.error?.code === 'CATEGORY_IN_USE') {
+        const res = await refetch();
+        const latest = (res.data || []).find((c) => c.id === deleteTarget?.id);
+        if (latest) {
+          setDeleteTarget(latest);
+        }
+      }
+      toast(getErrorMessage(err), 'error');
+    },
   });
+
+  const otherCategories = deleteTarget
+    ? categories.filter((c) => c.id !== deleteTarget.id)
+    : [];
+  const deleteTargetInUse =
+    Boolean(deleteTarget) &&
+    ((deleteTarget.course_count || 0) > 0 || (deleteTarget.material_count || 0) > 0);
+
+  const openDeleteDialog = (cat) => {
+    const others = categories.filter((c) => c.id !== cat.id);
+    setDeleteTarget(cat);
+    setDeleteMode('unassign');
+    setReassignToId(others[0]?.id || '');
+  };
+
+  const confirmDelete = () => {
+    if (!deleteTarget) return;
+    if (!deleteTargetInUse) {
+      deleteMutation.mutate({ id: deleteTarget.id });
+      return;
+    }
+    const options =
+      deleteMode === 'reassign' && reassignToId
+        ? { reassignToId }
+        : { unassign: true };
+    deleteMutation.mutate({ id: deleteTarget.id, options });
+  };
 
   return (
     <div className="space-y-6">
@@ -111,7 +149,7 @@ export function AdminCategoriesPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setDeleteTarget(cat)}
+                    onClick={() => openDeleteDialog(cat)}
                     className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -167,13 +205,104 @@ export function AdminCategoriesPage() {
       </Modal>
 
       <ConfirmDialog
-        open={Boolean(deleteTarget)}
+        open={Boolean(deleteTarget) && !deleteTargetInUse}
         title="Delete Category?"
-        message={`Delete "${deleteTarget?.name}"? Deletion is blocked if any publications or materials still reference it.`}
+        message={`Delete "${deleteTarget?.name}"?`}
         loading={deleteMutation.isPending}
-        onConfirm={() => deleteMutation.mutate(deleteTarget.id)}
+        onConfirm={confirmDelete}
         onCancel={() => setDeleteTarget(null)}
       />
+
+      <Modal
+        open={Boolean(deleteTarget) && deleteTargetInUse}
+        onClose={() => {
+          if (!deleteMutation.isPending) setDeleteTarget(null);
+        }}
+        title="Delete Category?"
+        maxWidth="max-w-md"
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-slate-600">
+            <span className="font-semibold text-slate-900">"{deleteTarget?.name}"</span> is
+            currently referenced by{' '}
+            <span className="font-semibold text-slate-900">
+              {deleteTarget?.course_count || 0} publication(s)
+            </span>{' '}
+            and{' '}
+            <span className="font-semibold text-slate-900">
+              {deleteTarget?.material_count || 0} material(s)
+            </span>
+            . Choose what should happen to those items before deleting:
+          </p>
+
+          <div className="space-y-2.5">
+            <label className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 cursor-pointer hover:bg-slate-50">
+              <input
+                type="radio"
+                name="category-delete-mode"
+                value="unassign"
+                checked={deleteMode === 'unassign'}
+                onChange={() => setDeleteMode('unassign')}
+                className="mt-0.5"
+              />
+              <span className="text-sm">
+                <span className="block font-semibold text-slate-900">Leave uncategorized</span>
+                <span className="block text-xs text-slate-500">
+                  Remove this category from those items and delete it.
+                </span>
+              </span>
+            </label>
+
+            {otherCategories.length > 0 && (
+              <label className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 cursor-pointer hover:bg-slate-50">
+                <input
+                  type="radio"
+                  name="category-delete-mode"
+                  value="reassign"
+                  checked={deleteMode === 'reassign'}
+                  onChange={() => setDeleteMode('reassign')}
+                  className="mt-0.5"
+                />
+                <span className="flex-1 text-sm space-y-2">
+                  <span className="block font-semibold text-slate-900">
+                    Move to another category
+                  </span>
+                  <select
+                    value={reassignToId}
+                    disabled={deleteMode !== 'reassign'}
+                    onChange={(e) => setReassignToId(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm disabled:bg-slate-100 disabled:text-slate-400"
+                  >
+                    {otherCategories.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </span>
+              </label>
+            )}
+          </div>
+
+          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <Button
+              variant="secondary"
+              disabled={deleteMutation.isPending}
+              onClick={() => setDeleteTarget(null)}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="danger"
+              loading={deleteMutation.isPending}
+              disabled={deleteMode === 'reassign' && !reassignToId}
+              onClick={confirmDelete}
+            >
+              Delete Category
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

@@ -165,6 +165,10 @@ def delete_category(
         default=None,
         description="Optional category ID to reassign dependent courses and materials to before deletion.",
     ),
+    unassign: bool = Query(
+        default=False,
+        description="When true, unassign dependent courses and materials (set category to null) before deletion.",
+    ),
     db: Session = Depends(get_db),
     admin: Admin = Depends(get_current_admin),
 ):
@@ -172,35 +176,47 @@ def delete_category(
     if not cat:
         raise AppError("Category not found.", status_code=status.HTTP_404_NOT_FOUND, code="NOT_FOUND")
 
+    if reassign_to_id is not None and unassign:
+        raise AppError(
+            "Cannot specify both reassign_to_id and unassign=true.",
+            status_code=status.HTTP_400_BAD_REQUEST,
+            code="INVALID_REASSIGN",
+        )
+
     c_cnt, m_cnt = _category_counts(db, category_id, public_only=False)
     if c_cnt > 0 or m_cnt > 0:
-        if reassign_to_id is None:
+        if reassign_to_id is not None:
+            if reassign_to_id == category_id:
+                raise AppError(
+                    "Cannot reassign items to the same category being deleted.",
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    code="INVALID_REASSIGN",
+                )
+            target = db.get(Category, reassign_to_id)
+            if not target:
+                raise AppError(
+                    "Target reassignment category not found.",
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    code="NOT_FOUND",
+                )
+            new_category_id = reassign_to_id
+        elif unassign:
+            new_category_id = None
+        else:
             raise AppError(
                 f"Cannot delete category while referenced by {c_cnt} publication(s) and {m_cnt} material(s). "
-                "Reassign them first or provide reassign_to_id.",
+                "Reassign them first or provide reassign_to_id or unassign=true.",
                 status_code=status.HTTP_409_CONFLICT,
                 code="CATEGORY_IN_USE",
             )
-        if reassign_to_id == category_id:
-            raise AppError(
-                "Cannot reassign items to the same category being deleted.",
-                status_code=status.HTTP_400_BAD_REQUEST,
-                code="INVALID_REASSIGN",
-            )
-        target = db.get(Category, reassign_to_id)
-        if not target:
-            raise AppError(
-                "Target reassignment category not found.",
-                status_code=status.HTTP_404_NOT_FOUND,
-                code="NOT_FOUND",
-            )
+
         db.execute(
-            update(Course).where(Course.category_id == category_id).values(category_id=reassign_to_id)
+            update(Course).where(Course.category_id == category_id).values(category_id=new_category_id)
         )
         db.execute(
             update(Material)
             .where(Material.category_id == category_id)
-            .values(category_id=reassign_to_id)
+            .values(category_id=new_category_id)
         )
 
     db.delete(cat)

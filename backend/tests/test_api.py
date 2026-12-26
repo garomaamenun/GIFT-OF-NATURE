@@ -102,6 +102,33 @@ def test_category_integrity_and_reassignment(auth_client):
     assert updated["category_id"] == cat2["id"]
 
 
+def test_category_deletion_unassign_and_validation(auth_client):
+    cat = auth_client.post(f"{API}/categories", json={"name": "Temporary Subject"}).json()["data"]
+    course = auth_client.post(
+        f"{API}/courses",
+        json={"title": "Course In Temp Cat", "category_id": cat["id"], "status": "draft"},
+    ).json()["data"]
+
+    # Rejects conflicting query parameters
+    conflict_params = auth_client.delete(
+        f"{API}/categories/{cat['id']}",
+        params={"reassign_to_id": cat["id"], "unassign": True},
+    )
+    assert conflict_params.status_code == 400
+
+    # Without unassign or reassign_to_id, referenced category returns 409
+    blocked = auth_client.delete(f"{API}/categories/{cat['id']}")
+    assert blocked.status_code == 409
+
+    # With unassign=true, dependent course becomes uncategorized and category is deleted
+    deleted = auth_client.delete(f"{API}/categories/{cat['id']}", params={"unassign": True})
+    assert deleted.status_code == 204
+
+    updated = auth_client.get(f"{API}/courses/admin/{course['id']}").json()["data"]
+    assert updated["category_id"] is None
+    assert updated["category"] is None
+
+
 def test_at002_to_at008_full_publishing_and_draft_privacy(auth_client, fake_storage):
     # Create draft course (AT-002)
     course = auth_client.post(
