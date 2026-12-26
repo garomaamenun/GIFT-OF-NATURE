@@ -312,8 +312,7 @@ export function ContactPage() {
           </div>
           <h2 className="text-lg font-bold text-slate-900">Contact details coming soon</h2>
           <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-            Email, phone, Telegram, and social links will appear here once added in the admin
-            portfolio settings.
+            Email, phone, Telegram, and social links will appear here once published.
           </p>
         </section>
       )}

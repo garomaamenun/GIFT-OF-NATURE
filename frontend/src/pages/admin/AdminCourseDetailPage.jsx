@@ -244,13 +244,13 @@ export function AdminCourseDetailPage() {
       <div>
         <Link
           to="/admin/courses"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-navy-800 mb-3"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-indigo-700 mb-3"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Publications
         </Link>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-            <div className="w-20 h-14 sm:w-24 sm:h-16 rounded-xl bg-gradient-to-br from-navy-900 to-accent-700 overflow-hidden shrink-0 flex items-center justify-center border border-slate-200">
+            <div className="w-20 h-14 sm:w-24 sm:h-16 rounded-xl bg-gradient-to-br from-zinc-900 to-indigo-700 overflow-hidden shrink-0 flex items-center justify-center border border-zinc-200">
               {coverUrl ? (
                 <img src={coverUrl} alt={course.title} className="w-full h-full object-cover" />
               ) : (
@@ -325,7 +325,7 @@ export function AdminCourseDetailPage() {
                       type="button"
                       disabled={idx === 0}
                       onClick={() => moveChapter(idx, -1)}
-                      className="text-slate-400 hover:text-navy-700 disabled:opacity-30 cursor-pointer"
+                      className="text-zinc-400 hover:text-indigo-600 disabled:opacity-30 cursor-pointer"
                       aria-label="Move section up"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
@@ -334,7 +334,7 @@ export function AdminCourseDetailPage() {
                       type="button"
                       disabled={idx === chapters.length - 1}
                       onClick={() => moveChapter(idx, 1)}
-                      className="text-slate-400 hover:text-navy-700 disabled:opacity-30 cursor-pointer"
+                      className="text-zinc-400 hover:text-indigo-600 disabled:opacity-30 cursor-pointer"
                       aria-label="Move section down"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
@@ -431,14 +431,14 @@ export function AdminCourseDetailPage() {
               </div>
 
               {stripMarkdownPreview(ch.description) && (
-                <div className="mx-5 mt-4 rounded-xl border border-accent-500/25 bg-accent-50/50 px-4 py-3 flex items-start justify-between gap-3">
+                <div className="mx-5 mt-4 rounded-xl border border-indigo-200 bg-indigo-50/60 px-4 py-3 flex items-start justify-between gap-3">
                   <div className="flex items-start gap-2.5 min-w-0">
-                    <Target className="w-4 h-4 text-accent-700 shrink-0 mt-0.5" />
+                    <Target className="w-4 h-4 text-indigo-700 shrink-0 mt-0.5" />
                     <div className="min-w-0">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-accent-700">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
                         Section Objective
                       </span>
-                      <p className="text-sm text-slate-700 mt-0.5 whitespace-pre-line">
+                      <p className="text-sm text-zinc-700 mt-0.5 whitespace-pre-line">
                         {stripMarkdownPreview(ch.description)}
                       </p>
                     </div>
@@ -454,7 +454,7 @@ export function AdminCourseDetailPage() {
                       });
                       setChModal(true);
                     }}
-                    className="shrink-0 text-[11px] font-semibold text-navy-700 hover:text-accent-700 cursor-pointer"
+                    className="shrink-0 text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer"
                   >
                     Edit
                   </button>
@@ -462,14 +462,14 @@ export function AdminCourseDetailPage() {
               )}
 
               {ch.lessons?.length > 0 ? (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-zinc-100">
                   {ch.lessons.map((les) => (
                     <li key={les.id} className="px-5 py-3 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         {les.youtube_video_id ? (
-                          <PlayCircle className="w-4 h-4 text-accent-600 shrink-0" />
+                          <PlayCircle className="w-4 h-4 text-indigo-600 shrink-0" />
                         ) : (
-                          <BookOpenText className="w-4 h-4 text-navy-700 shrink-0" />
+                          <BookOpenText className="w-4 h-4 text-zinc-700 shrink-0" />
                         )}
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-slate-900 truncate">{les.title}</p>

@@ -40,13 +40,13 @@ export function ToastProvider({ children }) {
             className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg text-sm font-medium transition-all ${
               t.type === 'error'
                 ? 'bg-red-50 border-red-200 text-red-900'
-                : 'bg-white border-teal-200 text-slate-900'
+                : 'bg-white border-[var(--ui-accent-border)] text-slate-900'
             }`}
           >
             {t.type === 'error' ? (
               <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--ui-accent)] shrink-0 mt-0.5" />
             )}
             <span className="flex-1">{t.message}</span>
             <button
@@ -82,8 +82,8 @@ export function Button({
   ...props
 }) {
   const variants = {
-    primary: 'bg-navy-900 text-white hover:bg-navy-800 shadow-sm',
-    accent: 'bg-accent-600 text-white hover:bg-accent-700 shadow-sm',
+    primary: 'bg-[var(--ui-primary)] text-white hover:bg-[var(--ui-primary-hover)] shadow-sm',
+    accent: 'bg-[var(--ui-accent)] text-white hover:bg-[var(--ui-accent-hover)] shadow-sm',
     secondary: 'bg-white text-slate-800 border border-slate-300 hover:bg-slate-50',
     ghost: 'text-slate-700 hover:bg-slate-100',
     danger: 'bg-red-600 text-white hover:bg-red-700 shadow-sm',
@@ -146,7 +146,7 @@ export function Badge({ children, tone = 'navy', className = '' }) {
 export function LoadingSpinner({ label = 'Loading...' }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 text-slate-500">
-      <Loader2 className="w-7 h-7 animate-spin text-accent-600 mb-3" />
+      <Loader2 className="w-7 h-7 animate-spin text-[var(--ui-accent)] mb-3" />
       <p className="text-sm font-medium">{label}</p>
     </div>
   );
@@ -232,7 +232,7 @@ export function Modal({ open, onClose, title, children, maxWidth = 'max-w-xl' })
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[var(--ui-backdrop)] backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -269,7 +269,7 @@ export function ConfirmDialog({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ui-backdrop)] backdrop-blur-[2px]"
       role="alertdialog"
       aria-modal="true"
       aria-label={title}

@@ -219,7 +219,7 @@ export function AdminMaterialsPage() {
                   }));
                 }
               }}
-              className="w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-navy-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-navy-800 hover:file:bg-navy-100"
+              className="w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100"
             />
           </div>
 
@@ -298,7 +298,7 @@ export function AdminMaterialsPage() {
             <div className="space-y-1">
               <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
                 <div
-                  className="h-full bg-accent-600 transition-all"
+                  className="h-full bg-indigo-600 transition-all"
                   style={{ width: `${uploadProgress}%` }}
                 />
               </div>

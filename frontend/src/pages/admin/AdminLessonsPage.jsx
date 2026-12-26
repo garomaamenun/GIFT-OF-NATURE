@@ -120,8 +120,8 @@ export function AdminLessonsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Video Stories</h1>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <h1 className="text-2xl font-extrabold text-zinc-900">Video Stories</h1>
+          <p className="text-sm text-zinc-600 mt-0.5">
             Review and edit stories across all publications. To add a new story, open a publication&apos;s
             outline view.
           </p>
@@ -139,7 +139,7 @@ export function AdminLessonsPage() {
           setPage(1);
         }}
         placeholder="Filter stories by title..."
-        className="w-full max-w-md rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm"
+        className="w-full max-w-md rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm focus:border-indigo-600 outline-none"
       />
 
       {isLoading ? (
@@ -191,14 +191,15 @@ export function AdminLessonsPage() {
                     {l.status === 'published' ? 'Unpublish' : 'Publish'}
                   </button>
                   {l.status === 'published' && (
-                    <Link
-                      to={`/lessons/${l.slug}`}
+                    <a
+                      href={`/lessons/${l.slug}`}
                       target="_blank"
-                      className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100"
+                      rel="noopener noreferrer"
+                      className="rounded-lg border border-zinc-200 p-2 text-zinc-600 hover:bg-zinc-100"
                       title="Open public story"
                     >
                       <ExternalLink className="w-4 h-4" />
-                    </Link>
+                    </a>
                   )}
                   <button
                     type="button"
@@ -271,14 +272,15 @@ export function AdminLessonsPage() {
                         )}
                       </button>
                       {l.status === 'published' && (
-                        <Link
-                          to={`/lessons/${l.slug}`}
+                        <a
+                          href={`/lessons/${l.slug}`}
                           target="_blank"
-                          className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                          rel="noopener noreferrer"
+                          className="rounded-lg border border-zinc-200 p-1.5 text-zinc-600 hover:bg-zinc-100"
                           title="Open public story"
                         >
                           <ExternalLink className="w-4 h-4" />
-                        </Link>
+                        </a>
                       )}
                       <button
                         type="button"

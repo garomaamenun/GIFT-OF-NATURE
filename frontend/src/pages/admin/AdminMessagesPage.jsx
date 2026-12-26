@@ -180,21 +180,21 @@ export function AdminMessagesPage() {
               key={msg.id}
               className={`rounded-2xl border p-5 transition-all ${
                 msg.is_read
-                  ? 'border-slate-200 bg-white'
-                  : 'border-accent-200 bg-accent-50/40 shadow-xs'
+                  ? 'border-zinc-200 bg-white'
+                  : 'border-indigo-200 bg-indigo-50/40 shadow-xs'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     {!msg.is_read && (
-                      <span className="w-2 h-2 rounded-full bg-accent-600 shrink-0" />
+                      <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" />
                     )}
-                    <h3 className="font-bold text-slate-900">{msg.subject}</h3>
+                    <h3 className="font-bold text-zinc-900">{msg.subject}</h3>
                   </div>
-                  <p className="text-xs text-slate-600 mt-1">
+                  <p className="text-xs text-zinc-600 mt-1">
                     From <span className="font-semibold">{msg.sender_name}</span> (
-                    <a href={`mailto:${msg.sender_email}`} className="text-navy-700 hover:underline">
+                    <a href={`mailto:${msg.sender_email}`} className="text-indigo-700 hover:underline">
                       {msg.sender_email}
                     </a>
                     ) · {formatDate(msg.created_at)}

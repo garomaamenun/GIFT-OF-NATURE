@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { GraduationCap, Menu, Shield, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { GraduationCap, Menu, X } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { portfolioApi } from '../services/queries';
@@ -22,8 +22,12 @@ export function PublicLayout() {
     staleTime: 5 * 60 * 1000,
   });
 
-  const siteTitle = portfolio?.site_title || import.meta.env.VITE_SITE_NAME || 'EduPortfolio';
+  const siteTitle = portfolio?.site_title || import.meta.env.VITE_SITE_NAME || 'Gift of Nature';
   const socialEntries = getSocialLinkEntries(portfolio?.social_links);
+
+  useEffect(() => {
+    document.title = siteTitle;
+  }, [siteTitle]);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
@@ -57,15 +61,6 @@ export function PublicLayout() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2">
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-slate-200 hover:border-navy-300 hover:text-navy-900 transition-colors"
-            >
-              <Shield className="w-3.5 h-3.5" /> Admin
-            </Link>
-          </div>
-
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
@@ -97,13 +92,6 @@ export function PublicLayout() {
                 {item.label}
               </NavLink>
             ))}
-            <Link
-              to="/admin"
-              onClick={() => setMenuOpen(false)}
-              className="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-600 border-t border-slate-100 mt-2 pt-3"
-            >
-              Admin Dashboard
-            </Link>
           </nav>
         )}
       </header>

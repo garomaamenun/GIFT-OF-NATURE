@@ -366,8 +366,8 @@ export function NotesEditor({
                 onClick={() => setMode(tab.id)}
                 className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition-colors cursor-pointer ${
                   active
-                    ? 'bg-white text-navy-900 shadow-xs'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white text-zinc-900 shadow-xs'
+                    : 'text-zinc-500 hover:text-zinc-800'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -378,9 +378,9 @@ export function NotesEditor({
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-300 bg-white overflow-hidden focus-within:border-accent-600 focus-within:ring-2 focus-within:ring-accent-500/20 transition-all">
+      <div className="rounded-xl border border-zinc-300 bg-white overflow-hidden focus-within:border-indigo-600 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
         {/* Visual formatting toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-2 py-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 bg-zinc-50 px-2 py-1.5">
           <div className="flex flex-wrap items-center gap-0.5">
             {tools.map((tool) => {
               const Icon = tool.icon;
@@ -397,8 +397,8 @@ export function NotesEditor({
                   onClick={tool.action}
                   className={`rounded-lg p-1.5 transition-colors cursor-pointer ${
                     tool.active
-                      ? 'bg-navy-900 text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-white hover:text-navy-900 hover:shadow-xs'
+                      ? 'bg-zinc-900 text-white shadow-xs'
+                      : 'text-zinc-600 hover:bg-white hover:text-zinc-900 hover:shadow-xs'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -409,7 +409,7 @@ export function NotesEditor({
           <button
             type="button"
             onClick={insertTemplate}
-            className="inline-flex items-center gap-1 rounded-lg border border-accent-500/30 bg-accent-50 px-2.5 py-1 text-[11px] font-bold text-accent-700 hover:bg-accent-100 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer"
           >
             <Sparkles className="w-3 h-3" /> Insert Template
           </button>
@@ -417,7 +417,7 @@ export function NotesEditor({
 
         {/* Inline link bar (avoids browser prompt popups) */}
         {linkPopoverOpen && (
-          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-accent-50/50 px-3 py-2">
+          <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 bg-indigo-50/50 px-3 py-2">
             <input
               type="url"
               value={linkUrl}
@@ -426,12 +426,12 @@ export function NotesEditor({
                 setLinkError('');
               }}
               placeholder="https://example.com"
-              className="flex-1 min-w-[180px] rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs focus:border-accent-600 focus:outline-none"
+              className="flex-1 min-w-[180px] rounded-lg border border-zinc-300 bg-white px-2.5 py-1 text-xs focus:border-indigo-600 focus:outline-none"
             />
             <button
               type="button"
               onClick={applyLink}
-              className="rounded-lg bg-accent-600 px-3 py-1 text-xs font-semibold text-white hover:bg-accent-500 cursor-pointer"
+              className="rounded-lg bg-indigo-600 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
             >
               Add Link
             </button>
@@ -441,7 +441,7 @@ export function NotesEditor({
                 setLinkPopoverOpen(false);
                 setLinkError('');
               }}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+              className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:bg-zinc-50 cursor-pointer"
             >
               Cancel
             </button>
@@ -474,8 +474,8 @@ export function NotesEditor({
             style={{ minHeight: `${minHeightPx}px` }}
             className="bg-gradient-to-br from-slate-50/80 to-white px-4 py-3 overflow-y-auto max-h-[380px]"
           >
-            <p className="text-[10px] font-bold uppercase tracking-wider text-accent-700 mb-2">
-              Student View Preview
+            <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 mb-2">
+              Public Story Preview
             </p>
             {value.trim() ? (
               <RichNotes content={value} compact />

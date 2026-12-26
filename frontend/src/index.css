@@ -20,6 +20,35 @@
   --color-accent-50: #f0fdfa;
 }
 
+:root {
+  --ui-primary: #0f2042;
+  --ui-primary-hover: #173061;
+  --ui-accent: #0d9488;
+  --ui-accent-hover: #0f766e;
+  --ui-accent-soft: #f0fdfa;
+  --ui-accent-border: #99f6e4;
+  --ui-backdrop: rgba(2, 6, 23, 0.6);
+  --ui-focus: #0d9488;
+}
+
+body[data-app="admin"] {
+  --ui-primary: #4f46e5;
+  --ui-primary-hover: #4338ca;
+  --ui-accent: #4f46e5;
+  --ui-accent-hover: #4338ca;
+  --ui-accent-soft: #eef2ff;
+  --ui-accent-border: #c7d2fe;
+  --ui-backdrop: rgba(9, 9, 11, 0.68);
+  --ui-focus: #4f46e5;
+  background-color: #f4f4f5;
+  color: #18181b;
+}
+
+body[data-app="admin"] ::selection {
+  background-color: #e0e7ff;
+  color: #1e1b4b;
+}
+
 @layer base {
   html, body {
     scroll-behavior: smooth;
@@ -32,7 +61,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-600);
+    outline: 2px solid var(--ui-focus);
     outline-offset: 2px;
   }
 }

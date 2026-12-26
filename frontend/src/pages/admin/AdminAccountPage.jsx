@@ -135,14 +135,14 @@ export function AdminAccountPage() {
       )}
 
       {/* Current Account Summary */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 flex items-center justify-between gap-4">
+      <section className="rounded-2xl border border-zinc-200 bg-white p-6 flex items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-11 h-11 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <p className="font-bold text-slate-900 truncate">{admin?.username}</p>
-            <p className="text-sm text-slate-500 truncate">{admin?.email}</p>
+            <p className="font-bold text-zinc-900 truncate">{admin?.username}</p>
+            <p className="text-sm text-zinc-500 truncate">{admin?.email}</p>
           </div>
         </div>
         <div className="text-right shrink-0">
@@ -150,7 +150,7 @@ export function AdminAccountPage() {
             Active
           </span>
           {admin?.created_at && (
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-[11px] text-zinc-400 mt-1">
               Since {formatDate(admin.created_at)}
             </p>
           )}
@@ -160,11 +160,11 @@ export function AdminAccountPage() {
       {/* Update Credentials Form */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5"
+        className="rounded-2xl border border-zinc-200 bg-white p-6 space-y-5"
       >
-        <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-          <KeyRound className="w-4 h-4 text-accent-600" />
-          <h2 className="font-bold text-slate-900">Update Credentials</h2>
+        <div className="flex items-center gap-2 border-b border-zinc-100 pb-3">
+          <KeyRound className="w-4 h-4 text-indigo-600" />
+          <h2 className="font-bold text-zinc-900">Update Credentials</h2>
         </div>
 
         {errorMsg && (
@@ -177,7 +177,7 @@ export function AdminAccountPage() {
           <div>
             <label
               htmlFor="account-username"
-              className="block text-sm font-semibold text-slate-800 mb-1.5"
+              className="block text-sm font-semibold text-zinc-800 mb-1.5"
             >
               Username
             </label>
@@ -190,9 +190,9 @@ export function AdminAccountPage() {
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-accent-600 outline-none"
+              className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm focus:border-indigo-600 outline-none"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-zinc-500 mt-1">
               Letters, numbers, dots, underscores, or hyphens.
             </p>
           </div>
@@ -200,7 +200,7 @@ export function AdminAccountPage() {
           <div>
             <label
               htmlFor="account-email"
-              className="block text-sm font-semibold text-slate-800 mb-1.5"
+              className="block text-sm font-semibold text-zinc-800 mb-1.5"
             >
               Email Address
             </label>
@@ -211,19 +211,19 @@ export function AdminAccountPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-accent-600 outline-none"
+              className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm focus:border-indigo-600 outline-none"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-zinc-500 mt-1">
               Used for signing in to the admin console.
             </p>
           </div>
         </div>
 
-        <div className="pt-2 border-t border-slate-100 space-y-4">
+        <div className="pt-2 border-t border-zinc-100 space-y-4">
           <div>
             <label
               htmlFor="current-password"
-              className="block text-sm font-semibold text-slate-800 mb-1.5"
+              className="block text-sm font-semibold text-zinc-800 mb-1.5"
             >
               Current Password <span className="text-red-500">*</span>
             </label>
@@ -236,12 +236,12 @@ export function AdminAccountPage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Enter your current password to verify changes"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:border-accent-600 outline-none"
+                className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 pr-10 text-sm focus:border-indigo-600 outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowCurrent((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
                 aria-label={showCurrent ? 'Hide current password' : 'Show current password'}
               >
                 {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -253,7 +253,7 @@ export function AdminAccountPage() {
             <div>
               <label
                 htmlFor="new-password"
-                className="block text-sm font-semibold text-slate-800 mb-1.5"
+                className="block text-sm font-semibold text-zinc-800 mb-1.5"
               >
                 New Password {mustChange && <span className="text-red-500">*</span>}
               </label>
@@ -267,24 +267,24 @@ export function AdminAccountPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder={mustChange ? 'Min 10 characters' : 'Leave blank to keep current'}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:border-accent-600 outline-none"
+                  className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 pr-10 text-sm focus:border-indigo-600 outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowNew((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
                   aria-label={showNew ? 'Hide new password' : 'Show new password'}
                 >
                   {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-slate-500 mt-1">At least 10 characters.</p>
+              <p className="text-[11px] text-zinc-500 mt-1">At least 10 characters.</p>
             </div>
 
             <div>
               <label
                 htmlFor="confirm-password"
-                className="block text-sm font-semibold text-slate-800 mb-1.5"
+                className="block text-sm font-semibold text-zinc-800 mb-1.5"
               >
                 Confirm New Password {passwordChanged && <span className="text-red-500">*</span>}
               </label>
@@ -296,7 +296,7 @@ export function AdminAccountPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter new password"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-accent-600 outline-none"
+                className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm focus:border-indigo-600 outline-none"
               />
               {confirmPassword && newPassword !== confirmPassword && (
                 <p className="text-[11px] text-red-600 mt-1">Passwords do not match.</p>

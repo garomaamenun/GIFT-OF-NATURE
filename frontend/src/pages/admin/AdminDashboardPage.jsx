@@ -40,7 +40,7 @@ export function AdminDashboardPage() {
       sub: `${stats.courses_published} published`,
       icon: BookOpen,
       to: '/admin/courses',
-      color: 'bg-navy-50 text-navy-700',
+      color: 'bg-indigo-50 text-indigo-700',
     },
     {
       label: 'Sections',
@@ -48,7 +48,7 @@ export function AdminDashboardPage() {
       sub: 'Across all publications',
       icon: Layers,
       to: '/admin/courses',
-      color: 'bg-indigo-50 text-indigo-700',
+      color: 'bg-violet-50 text-violet-700',
     },
     {
       label: 'Video Stories',
@@ -56,7 +56,7 @@ export function AdminDashboardPage() {
       sub: `${stats.lessons_published} published`,
       icon: PlayCircle,
       to: '/admin/lessons',
-      color: 'bg-accent-50 text-accent-700',
+      color: 'bg-sky-50 text-sky-700',
     },
     // PLACEHOLDER: Study Materials (PDF) stat card disabled until Cloudflare R2 is configured
     // {
@@ -73,7 +73,7 @@ export function AdminDashboardPage() {
       sub: 'Content taxonomy',
       icon: FolderKanban,
       to: '/admin/categories',
-      color: 'bg-slate-100 text-slate-700',
+      color: 'bg-zinc-100 text-zinc-700',
     },
     // PLACEHOLDER: Messages stat card hidden while email/contact form is disabled
     // {
@@ -90,15 +90,15 @@ export function AdminDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Dashboard Overview</h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">Dashboard Overview</h1>
+          <p className="text-sm text-zinc-600 mt-1">
             Monitor published content and drafts across your portfolio.
           </p>
         </div>
         <div className="flex gap-2">
           <Link
             to="/admin/courses"
-            className="rounded-lg bg-navy-900 text-white px-4 py-2 text-sm font-semibold hover:bg-navy-800"
+            className="rounded-lg bg-indigo-600 text-white px-4 py-2 text-sm font-semibold hover:bg-indigo-700 shadow-xs transition-colors"
           >
             Manage Publications
           </Link>
@@ -129,14 +129,14 @@ export function AdminDashboardPage() {
             <Link
               key={card.label}
               to={card.to}
-              className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-navy-200 hover:shadow-sm transition-all flex items-center justify-between gap-4"
+              className="rounded-2xl border border-zinc-200 bg-white p-5 hover:border-indigo-300 hover:shadow-sm transition-all flex items-center justify-between gap-4"
             >
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                   {card.label}
                 </p>
-                <p className="text-3xl font-extrabold text-slate-900 mt-1">{card.value}</p>
-                <p className="text-xs text-slate-500 mt-1">{card.sub}</p>
+                <p className="text-3xl font-extrabold text-zinc-900 mt-1">{card.value}</p>
+                <p className="text-xs text-zinc-500 mt-1">{card.sub}</p>
               </div>
               <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${card.color}`}>
                 <Icon className="w-6 h-6" />
@@ -147,19 +147,19 @@ export function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-6">
-        <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col">
-          <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-            <h2 className="font-bold text-slate-900">Recently Updated Content</h2>
+        <section className="rounded-2xl border border-zinc-200 bg-white overflow-hidden flex flex-col">
+          <div className="px-6 py-4 border-b border-zinc-100 flex items-center justify-between shrink-0">
+            <h2 className="font-bold text-zinc-900">Recently Updated Content</h2>
           </div>
           {recentContent.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">No content created yet.</p>
+            <p className="p-6 text-sm text-zinc-500">No content created yet.</p>
           ) : (
-            <ul className="divide-y divide-slate-100 max-h-80 overflow-y-auto overscroll-contain">
+            <ul className="divide-y divide-zinc-100 max-h-80 overflow-y-auto overscroll-contain">
               {recentContent.map((item) => (
                 <li key={`${item.type}-${item.id}`} className="px-6 py-3.5 flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-semibold text-sm text-slate-900 truncate">{item.title}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="font-semibold text-sm text-zinc-900 truncate">{item.title}</p>
+                    <p className="text-xs text-zinc-500">
                       {{ course: 'Publication', chapter: 'Section', lesson: 'Story', material: 'Material' }[item.type] || item.type} · {formatDate(item.updated_at)}
                     </p>
                   </div>
@@ -171,32 +171,32 @@ export function AdminDashboardPage() {
         </section>
 
         {/* PLACEHOLDER: Recent Contact Messages panel hidden while email/contact form is disabled
-        <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col">
-          <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-            <h2 className="font-bold text-slate-900">Recent Contact Messages</h2>
+        <section className="rounded-2xl border border-zinc-200 bg-white overflow-hidden flex flex-col">
+          <div className="px-6 py-4 border-b border-zinc-100 flex items-center justify-between shrink-0">
+            <h2 className="font-bold text-zinc-900">Recent Contact Messages</h2>
             <Link
               to="/admin/messages"
-              className="text-xs font-semibold text-navy-700 hover:underline inline-flex items-center gap-1"
+              className="text-xs font-semibold text-indigo-700 hover:underline inline-flex items-center gap-1"
             >
               View inbox <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
           {recentMessages.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">No messages received yet.</p>
+            <p className="p-6 text-sm text-zinc-500">No messages received yet.</p>
           ) : (
-            <ul className="divide-y divide-slate-100 max-h-80 overflow-y-auto overscroll-contain">
+            <ul className="divide-y divide-zinc-100 max-h-80 overflow-y-auto overscroll-contain">
               {recentMessages.map((msg) => (
                 <li key={msg.id} className="px-6 py-3.5 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className={`text-sm truncate ${msg.is_read ? 'font-medium text-slate-700' : 'font-bold text-slate-900'}`}>
+                    <p className={`text-sm truncate ${msg.is_read ? 'font-medium text-zinc-700' : 'font-bold text-zinc-900'}`}>
                       {msg.subject}
                     </p>
-                    <p className="text-xs text-slate-500 truncate">
+                    <p className="text-xs text-zinc-500 truncate">
                       {msg.sender_name} ({msg.sender_email})
                     </p>
                   </div>
                   {!msg.is_read && (
-                    <span className="shrink-0 rounded-full bg-accent-100 text-accent-700 px-2 py-0.5 text-[11px] font-bold">
+                    <span className="shrink-0 rounded-full bg-indigo-100 text-indigo-700 px-2 py-0.5 text-[11px] font-bold">
                       New
                     </span>
                   )}

@@ -28,7 +28,7 @@ export function AdminPortfolioPage() {
         biography: data.biography || '',
         email: data.email || '',
         location: data.location || '',
-        site_title: data.site_title || 'EduPortfolio',
+        site_title: data.site_title || 'Gift of Nature',
         site_tagline: data.site_tagline || '',
         education: data.education || [],
         experience: data.experience || [],
